@@ -35,18 +35,56 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* Gallery Grid Placeholder */}
+      {/* Gallery Grid */}
       <section className="py-16 bg-muted/30">
         <div className="container">
           <h2 className="text-4xl font-bold text-center mb-12">Photo Gallery</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <Card key={i} className="overflow-hidden group cursor-pointer hover:shadow-xl transition-all">
-                <div className="aspect-video bg-muted flex items-center justify-center">
-                  <ImageIcon className="h-12 w-12 text-muted-foreground/30" />
+            {[
+              {
+                src: "/images/race-ready-portrait.jpg",
+                alt: "Jaiaditya Kaushal suited up in racing gear at Dubai Kartdrome",
+                caption: "Race Ready",
+              },
+              {
+                src: "/images/kartdrome-action.jpg",
+                alt: "Jaiaditya Kaushal on track at Dubai Kartdrome, kart number 31",
+                caption: "Chasing the Apex",
+              },
+              {
+                src: "/images/team-lineup.jpg",
+                alt: "Jaiaditya Kaushal with teammates lined up on the grid at Dubai Kartdrome",
+                caption: "Grid Lineup",
+              },
+              {
+                src: "/images/trophy-celebration.jpg",
+                alt: "Team celebrating with the championship trophy",
+                caption: "Born to Race, Shaw to Win",
+              },
+              {
+                src: "/images/team-india-flag.jpg",
+                alt: "Team photo with the Indian flag at Dubai Kartdrome",
+                caption: "Team India",
+              },
+              {
+                src: "/images/paddock-moment.jpg",
+                alt: "Jaiaditya Kaushal in the paddock",
+                caption: "Paddock Moments",
+              },
+            ].map((photo) => (
+              <Card
+                key={photo.src}
+                className="overflow-hidden group cursor-pointer hover:shadow-xl transition-all"
+              >
+                <div className="aspect-video overflow-hidden bg-muted">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
                 <CardContent className="p-4">
-                  <p className="text-sm text-muted-foreground">More photos coming soon</p>
+                  <p className="text-sm font-medium">{photo.caption}</p>
                 </CardContent>
               </Card>
             ))}
