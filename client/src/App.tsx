@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Career from "./pages/Career";
@@ -16,6 +17,7 @@ import Contact from "./pages/Contact";
 function Router() {
   return (
     <>
+      <ScrollToTop />
       <Navigation />
       <Switch>
         <Route path={"/"} component={Home} />
