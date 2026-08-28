@@ -1,5 +1,4 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Image as ImageIcon } from "lucide-react";
 
 export default function Gallery() {
   return (
@@ -92,18 +91,32 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* Video Section Placeholder */}
+      {/* Video Section */}
       <section className="py-16">
         <div className="container">
           <h2 className="text-4xl font-bold text-center mb-12">Race Videos</h2>
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-md mx-auto">
             <Card className="overflow-hidden">
-              <div className="aspect-video bg-muted flex items-center justify-center">
-                <div className="text-center">
-                  <ImageIcon className="h-16 w-16 text-muted-foreground/30 mx-auto mb-4" />
-                  <p className="text-lg text-muted-foreground">Race videos and onboard footage coming soon</p>
-                </div>
-              </div>
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster="/jaiaditya-kartdrome.jpg"
+                className="w-full h-auto bg-black"
+              >
+                <source src="/videos/kartdrome-onboard.mp4" type="video/mp4" />
+                Your browser doesn't support embedded video. You can{" "}
+                <a href="/videos/kartdrome-onboard.mp4" className="underline">
+                  download the clip
+                </a>{" "}
+                instead.
+              </video>
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold mb-1">Dubai Kartdrome</h3>
+                <p className="text-sm text-muted-foreground">
+                  On-track footage from the Sodi World Series Endurance Championship
+                </p>
+              </CardContent>
             </Card>
           </div>
         </div>
